@@ -182,9 +182,19 @@ done:
 		}
 		return true
 	}
+	writeHelp := func(lines ...string) int {
+		if _, err := fmt.Fprintln(os.Stdout, strings.Join(lines, "\n")); err != nil {
+			return fail("io", "Cannot write help", err.Error(), false)
+		}
+		return 0
+	}
 	if len(args) == 1 && (args[0] == "--help" || args[0] == "-h") {
-		fmt.Fprintln(os.Stdout, "Automation: --version | schema | doctor --offline | auth status | completion bash | check-update")
-		fmt.Fprintln(os.Stdout, "Prefix options: --output json (where supported), --dry-run, --no-input, --quiet")
+		if code := writeHelp(
+			"Automation: --version | schema | doctor --offline | auth status | completion bash | check-update",
+			"Prefix options: --output json (where supported), --dry-run, --no-input, --quiet",
+		); code != 0 {
+			return nil, code
+		}
 		return args, -1
 	}
 	emit := func(v any) int {
@@ -193,7 +203,7 @@ done:
 		}
 		return 0
 	}
-	help := func(usage string) ([]string, int) { fmt.Fprintln(os.Stdout, "Usage:", c.Name, usage); return nil, 0 }
+	help := func(usage string) ([]string, int) { return nil, writeHelp("Usage: " + c.Name + " " + usage) }
 	isHelp := func(arg string) bool { return arg == "--help" || arg == "-h" }
 	if args[0] == "schema" && !native("schema") {
 		if len(args) == 2 && isHelp(args[1]) {

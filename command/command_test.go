@@ -138,3 +138,21 @@ func TestWriteRecord(t *testing.T) {
 		}
 	}
 }
+
+func TestHelpWriteFailureStopsDispatch(t *testing.T) {
+	file, err := os.CreateTemp(t.TempDir(), "closed")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := file.Close(); err != nil {
+		t.Fatal(err)
+	}
+	original := os.Stdout
+	defer func() { os.Stdout = original }()
+	os.Stdout = file
+	for _, args := range [][]string{{"--help"}, {"schema", "--help"}} {
+		if next, code := exampleConfig().prepare(args); next != nil || code != 1 {
+			t.Errorf("%v: expected I/O error with no dispatch, got %v (%d)", args, next, code)
+		}
+	}
+}

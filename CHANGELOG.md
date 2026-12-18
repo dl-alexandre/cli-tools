@@ -4,6 +4,14 @@ All notable changes to this project are documented here. This project follows [K
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-17
+
+### Added
+- The `command` package provides Kong command schemas, shell completions, offline diagnostics, credential profiles and automation flags.
+
+### Changed
+- Send background update notices to standard error and report failed help writes.
+
 ## [0.1.0] - 2026-11-26
 
 ### Added
@@ -20,6 +28,7 @@ All notable changes to this project are documented here. This project follows [K
 ### Added
 - Initial development release for the CLI tools fleet.
 
-[Unreleased]: https://github.com/dl-alexandre/cli-tools/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/dl-alexandre/cli-tools/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/dl-alexandre/cli-tools/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/dl-alexandre/cli-tools/compare/v0.0.1...v0.1.0
 [0.0.1]: https://github.com/dl-alexandre/cli-tools/releases/tag/v0.0.1
