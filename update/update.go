@@ -237,14 +237,14 @@ func (c *Checker) AutoCheck() {
 
 		// Only print if update is available
 		if info.UpdateAvailable {
-			fmt.Println()
-			fmt.Printf("📦 A new version is available: %s (current: %s)\n", info.LatestVersion, info.CurrentVersion)
+			fmt.Fprintln(os.Stderr)
+			fmt.Fprintf(os.Stderr, "📦 A new version is available: %s (current: %s)\n", info.LatestVersion, info.CurrentVersion)
 			if c.Config.InstallCommand != "" {
-				fmt.Printf("   Run '%s check-update' for details or upgrade with: %s\n", c.Config.BinaryName, c.Config.InstallCommand)
+				fmt.Fprintf(os.Stderr, "   Run '%s check-update' for details or upgrade with: %s\n", c.Config.BinaryName, c.Config.InstallCommand)
 			} else {
-				fmt.Printf("   Run '%s check-update' for details\n", c.Config.BinaryName)
+				fmt.Fprintf(os.Stderr, "   Run '%s check-update' for details\n", c.Config.BinaryName)
 			}
-			fmt.Println()
+			fmt.Fprintln(os.Stderr)
 		}
 	}()
 }

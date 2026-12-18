@@ -14,10 +14,12 @@
 - **`retry`** — context-aware operation retries with exponential backoff, jitter, and HTTP `Retry-After` support.
 - **`appleauth`** — ES256 JWT signing from PEM or key files, with thread-safe token caching and early refresh.
 
+- **`command`** (unreleased) — Kong schema, shell completions, offline diagnostics, profiles, and automation options. The fleet sync script distributes a generated copy in each independent module until this package is published.
+
 ## Install
 
 ```sh
-go get github.com/dl-alexandre/cli-tools@v0.0.1
+go get github.com/dl-alexandre/cli-tools@v0.1.0
 ```
 
 ## Quick start
